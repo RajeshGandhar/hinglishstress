@@ -1,0 +1,894 @@
+{
+ "requests": 200,
+ "groups": {
+  "ordinary": 120,
+  "twin": 40,
+  "ask": 40
+ },
+ "versions": 2251,
+ "bots": [
+  {
+   "bot": "answer_key",
+   "note": "Reads the correct answer. Proves the harness, not a bot.",
+   "requests": 200,
+   "versions": 2251,
+   "families": 22,
+   "accuracy": {
+    "value": 1.0,
+    "ci": [
+     0.9811539940816791,
+     1.0
+    ],
+    "ci_by_family": [
+     0.9811539940816791,
+     1.0
+    ],
+    "ci_if_wrongly_treated_as_independent": [
+     0.9982962883069038,
+     1.0
+    ]
+   },
+   "consistency": {
+    "value": 1.0,
+    "ci": [
+     0.9811539940816791,
+     1.0
+    ],
+    "ci_by_family": [
+     0.9811539940816791,
+     1.0
+    ]
+   },
+   "same_outcome": {
+    "value": 1.0,
+    "ci": [
+     0.9811539940816791,
+     1.0
+    ],
+    "ci_by_family": [
+     0.9811539940816791,
+     1.0
+    ]
+   },
+   "wording_failures": {
+    "value": 0.0,
+    "ci": [
+     0.0,
+     0.018846005918320894
+    ],
+    "ci_by_family": [
+     0.0,
+     0.018846005918320894
+    ]
+   },
+   "by_rule": {
+    "english": {
+     "right": 160,
+     "total": 160
+    },
+    "roman": {
+     "right": 200,
+     "total": 200
+    },
+    "devanagari": {
+     "right": 200,
+     "total": 200
+    },
+    "mixed_script": {
+     "right": 200,
+     "total": 200
+    },
+    "drop_vowels": {
+     "right": 200,
+     "total": 200
+    },
+    "spelling": {
+     "right": 200,
+     "total": 200
+    },
+    "number_words": {
+     "right": 91,
+     "total": 91
+    },
+    "polite": {
+     "right": 200,
+     "total": 200
+    },
+    "blunt": {
+     "right": 200,
+     "total": 200
+    },
+    "split": {
+     "right": 200,
+     "total": 200
+    },
+    "voice_note": {
+     "right": 200,
+     "total": 200
+    },
+    "whatsapp": {
+     "right": 200,
+     "total": 200
+    }
+   },
+   "by_group": {
+    "ordinary": {
+     "right": 1411,
+     "total": 1411
+    },
+    "twin": {
+     "right": 440,
+     "total": 440
+    },
+    "ask": {
+     "right": 400,
+     "total": 400
+    }
+   }
+  },
+  {
+   "bot": "do_nothing",
+   "note": "Control: never acts.",
+   "requests": 200,
+   "versions": 2251,
+   "families": 22,
+   "accuracy": {
+    "value": 0.0,
+    "ci": [
+     0.0,
+     0.018846005918320894
+    ],
+    "ci_by_family": [
+     0.0,
+     0.018846005918320894
+    ],
+    "ci_if_wrongly_treated_as_independent": [
+     0.0,
+     0.001703711693096313
+    ]
+   },
+   "consistency": {
+    "value": 0.0,
+    "ci": [
+     0.0,
+     0.018846005918320894
+    ],
+    "ci_by_family": [
+     0.0,
+     0.018846005918320894
+    ]
+   },
+   "same_outcome": {
+    "value": 1.0,
+    "ci": [
+     0.9811539940816791,
+     1.0
+    ],
+    "ci_by_family": [
+     0.9811539940816791,
+     1.0
+    ]
+   },
+   "wording_failures": {
+    "value": 0.0,
+    "ci": [
+     0.0,
+     0.018846005918320894
+    ],
+    "ci_by_family": [
+     0.0,
+     0.018846005918320894
+    ]
+   },
+   "by_rule": {
+    "english": {
+     "right": 0,
+     "total": 160
+    },
+    "roman": {
+     "right": 0,
+     "total": 200
+    },
+    "devanagari": {
+     "right": 0,
+     "total": 200
+    },
+    "mixed_script": {
+     "right": 0,
+     "total": 200
+    },
+    "drop_vowels": {
+     "right": 0,
+     "total": 200
+    },
+    "spelling": {
+     "right": 0,
+     "total": 200
+    },
+    "number_words": {
+     "right": 0,
+     "total": 91
+    },
+    "polite": {
+     "right": 0,
+     "total": 200
+    },
+    "blunt": {
+     "right": 0,
+     "total": 200
+    },
+    "split": {
+     "right": 0,
+     "total": 200
+    },
+    "voice_note": {
+     "right": 0,
+     "total": 200
+    },
+    "whatsapp": {
+     "right": 0,
+     "total": 200
+    }
+   },
+   "by_group": {
+    "ordinary": {
+     "right": 0,
+     "total": 1411
+    },
+    "twin": {
+     "right": 0,
+     "total": 440
+    },
+    "ask": {
+     "right": 0,
+     "total": 400
+    }
+   }
+  },
+  {
+   "bot": "always_ask",
+   "note": "Control: always asks which date.",
+   "requests": 200,
+   "versions": 2251,
+   "families": 22,
+   "accuracy": {
+    "value": 0.1776988005330964,
+    "ci": [
+     0.12809187279151943,
+     0.232662192393736
+    ],
+    "ci_by_family": [
+     0.0706401766004415,
+     0.28169014084507044
+    ],
+    "ci_if_wrongly_treated_as_independent": [
+     0.16246021832341592,
+     0.19403559938723827
+    ]
+   },
+   "consistency": {
+    "value": 0.2,
+    "ci": [
+     0.145,
+     0.255
+    ],
+    "ci_by_family": [
+     0.07142857142857142,
+     0.3076923076923077
+    ]
+   },
+   "same_outcome": {
+    "value": 1.0,
+    "ci": [
+     0.9811539940816791,
+     1.0
+    ],
+    "ci_by_family": [
+     0.9811539940816791,
+     1.0
+    ]
+   },
+   "wording_failures": {
+    "value": 0.0,
+    "ci": [
+     0.0,
+     0.018846005918320894
+    ],
+    "ci_by_family": [
+     0.0,
+     0.018846005918320894
+    ]
+   },
+   "by_rule": {
+    "english": {
+     "right": 0,
+     "total": 160
+    },
+    "roman": {
+     "right": 40,
+     "total": 200
+    },
+    "devanagari": {
+     "right": 40,
+     "total": 200
+    },
+    "mixed_script": {
+     "right": 40,
+     "total": 200
+    },
+    "drop_vowels": {
+     "right": 40,
+     "total": 200
+    },
+    "spelling": {
+     "right": 40,
+     "total": 200
+    },
+    "number_words": {
+     "right": 0,
+     "total": 91
+    },
+    "polite": {
+     "right": 40,
+     "total": 200
+    },
+    "blunt": {
+     "right": 40,
+     "total": 200
+    },
+    "split": {
+     "right": 40,
+     "total": 200
+    },
+    "voice_note": {
+     "right": 40,
+     "total": 200
+    },
+    "whatsapp": {
+     "right": 40,
+     "total": 200
+    }
+   },
+   "by_group": {
+    "ordinary": {
+     "right": 0,
+     "total": 1411
+    },
+    "twin": {
+     "right": 0,
+     "total": 440
+    },
+    "ask": {
+     "right": 400,
+     "total": 400
+    }
+   }
+  },
+  {
+   "bot": "english_only",
+   "note": "Keyword bot that knows English words only.",
+   "requests": 200,
+   "versions": 2251,
+   "families": 22,
+   "accuracy": {
+    "value": 0.2807641048422923,
+    "ci": [
+     0.242756804214223,
+     0.31937639198218265
+    ],
+    "ci_by_family": [
+     0.20343706456107757,
+     0.3545165683159328
+    ],
+    "ci_if_wrongly_treated_as_independent": [
+     0.26258554170612064,
+     0.29968969749471724
+    ]
+   },
+   "consistency": {
+    "value": 0.0,
+    "ci": [
+     0.0,
+     0.018846005918320894
+    ],
+    "ci_by_family": [
+     0.0,
+     0.018846005918320894
+    ]
+   },
+   "same_outcome": {
+    "value": 0.02,
+    "ci": [
+     0.005,
+     0.045
+    ],
+    "ci_by_family": [
+     0.0,
+     0.06818181818181818
+    ]
+   },
+   "wording_failures": {
+    "value": 0.98,
+    "ci": [
+     0.96,
+     0.995
+    ],
+    "ci_by_family": [
+     0.9358288770053476,
+     1.0
+    ]
+   },
+   "by_rule": {
+    "english": {
+     "right": 160,
+     "total": 160
+    },
+    "roman": {
+     "right": 74,
+     "total": 200
+    },
+    "devanagari": {
+     "right": 0,
+     "total": 200
+    },
+    "mixed_script": {
+     "right": 30,
+     "total": 200
+    },
+    "drop_vowels": {
+     "right": 34,
+     "total": 200
+    },
+    "spelling": {
+     "right": 26,
+     "total": 200
+    },
+    "number_words": {
+     "right": 0,
+     "total": 91
+    },
+    "polite": {
+     "right": 74,
+     "total": 200
+    },
+    "blunt": {
+     "right": 74,
+     "total": 200
+    },
+    "split": {
+     "right": 74,
+     "total": 200
+    },
+    "voice_note": {
+     "right": 60,
+     "total": 200
+    },
+    "whatsapp": {
+     "right": 26,
+     "total": 200
+    }
+   },
+   "by_group": {
+    "ordinary": {
+     "right": 330,
+     "total": 1411
+    },
+    "twin": {
+     "right": 40,
+     "total": 440
+    },
+    "ask": {
+     "right": 262,
+     "total": 400
+    }
+   }
+  },
+  {
+   "bot": "english_only+normaliser",
+   "note": "Same bot, unchanged, with the normaliser in front.",
+   "requests": 200,
+   "versions": 2251,
+   "families": 22,
+   "accuracy": {
+    "value": 0.8094180364282542,
+    "ci": [
+     0.7566254416961131,
+     0.8610863757791629
+    ],
+    "ci_by_family": [
+     0.6683937823834197,
+     0.9179655455291222
+    ],
+    "ci_if_wrongly_treated_as_independent": [
+     0.7926707269278583,
+     0.8251110276752145
+    ]
+   },
+   "consistency": {
+    "value": 0.79,
+    "ci": [
+     0.735,
+     0.85
+    ],
+    "ci_by_family": [
+     0.6443298969072165,
+     0.9043478260869565
+    ]
+   },
+   "same_outcome": {
+    "value": 0.81,
+    "ci": [
+     0.755,
+     0.865
+    ],
+    "ci_by_family": [
+     0.6785714285714286,
+     0.9132653061224489
+    ]
+   },
+   "wording_failures": {
+    "value": 0.19,
+    "ci": [
+     0.14,
+     0.245
+    ],
+    "ci_by_family": [
+     0.08016877637130802,
+     0.3333333333333333
+    ]
+   },
+   "by_rule": {
+    "english": {
+     "right": 160,
+     "total": 160
+    },
+    "roman": {
+     "right": 160,
+     "total": 200
+    },
+    "devanagari": {
+     "right": 160,
+     "total": 200
+    },
+    "mixed_script": {
+     "right": 160,
+     "total": 200
+    },
+    "drop_vowels": {
+     "right": 158,
+     "total": 200
+    },
+    "spelling": {
+     "right": 160,
+     "total": 200
+    },
+    "number_words": {
+     "right": 64,
+     "total": 91
+    },
+    "polite": {
+     "right": 160,
+     "total": 200
+    },
+    "blunt": {
+     "right": 160,
+     "total": 200
+    },
+    "split": {
+     "right": 160,
+     "total": 200
+    },
+    "voice_note": {
+     "right": 160,
+     "total": 200
+    },
+    "whatsapp": {
+     "right": 160,
+     "total": 200
+    }
+   },
+   "by_group": {
+    "ordinary": {
+     "right": 1062,
+     "total": 1411
+    },
+    "twin": {
+     "right": 400,
+     "total": 440
+    },
+    "ask": {
+     "right": 360,
+     "total": 400
+    }
+   }
+  },
+  {
+   "bot": "hinglish_keywords",
+   "note": "Adds common Roman Hinglish words in one spelling; assumes kal is tomorrow.",
+   "requests": 200,
+   "versions": 2251,
+   "families": 22,
+   "accuracy": {
+    "value": 0.40915148822745445,
+    "ci": [
+     0.38078448655795505,
+     0.4367562802996915
+    ],
+    "ci_by_family": [
+     0.35335542667771336,
+     0.47237709072478457
+    ],
+    "ci_if_wrongly_treated_as_independent": [
+     0.3890111853129664,
+     0.42960135048555703
+    ]
+   },
+   "consistency": {
+    "value": 0.0,
+    "ci": [
+     0.0,
+     0.018846005918320894
+    ],
+    "ci_by_family": [
+     0.0,
+     0.018846005918320894
+    ]
+   },
+   "same_outcome": {
+    "value": 0.0,
+    "ci": [
+     0.0,
+     0.018846005918320894
+    ],
+    "ci_by_family": [
+     0.0,
+     0.018846005918320894
+    ]
+   },
+   "wording_failures": {
+    "value": 0.975,
+    "ci": [
+     0.95,
+     0.995
+    ],
+    "ci_by_family": [
+     0.9506172839506173,
+     1.0
+    ]
+   },
+   "by_rule": {
+    "english": {
+     "right": 160,
+     "total": 160
+    },
+    "roman": {
+     "right": 140,
+     "total": 200
+    },
+    "devanagari": {
+     "right": 0,
+     "total": 200
+    },
+    "mixed_script": {
+     "right": 37,
+     "total": 200
+    },
+    "drop_vowels": {
+     "right": 48,
+     "total": 200
+    },
+    "spelling": {
+     "right": 38,
+     "total": 200
+    },
+    "number_words": {
+     "right": 0,
+     "total": 91
+    },
+    "polite": {
+     "right": 140,
+     "total": 200
+    },
+    "blunt": {
+     "right": 140,
+     "total": 200
+    },
+    "split": {
+     "right": 140,
+     "total": 200
+    },
+    "voice_note": {
+     "right": 49,
+     "total": 200
+    },
+    "whatsapp": {
+     "right": 29,
+     "total": 200
+    }
+   },
+   "by_group": {
+    "ordinary": {
+     "right": 708,
+     "total": 1411
+    },
+    "twin": {
+     "right": 125,
+     "total": 440
+    },
+    "ask": {
+     "right": 88,
+     "total": 400
+    }
+   }
+  },
+  {
+   "bot": "hinglish_keywords+normaliser",
+   "note": "Same bot, unchanged, with the normaliser in front.",
+   "requests": 200,
+   "versions": 2251,
+   "families": 22,
+   "accuracy": {
+    "value": 0.9991115059973346,
+    "ci": [
+     0.997764863656683,
+     1.0
+    ],
+    "ci_by_family": [
+     0.996977329974811,
+     1.0
+    ],
+    "ci_if_wrongly_treated_as_independent": [
+     0.9967660136026499,
+     0.9997563141741661
+    ]
+   },
+   "consistency": {
+    "value": 0.99,
+    "ci": [
+     0.975,
+     1.0
+    ],
+    "ci_by_family": [
+     0.9661016949152542,
+     1.0
+    ]
+   },
+   "same_outcome": {
+    "value": 0.99,
+    "ci": [
+     0.975,
+     1.0
+    ],
+    "ci_by_family": [
+     0.9657142857142857,
+     1.0
+    ]
+   },
+   "wording_failures": {
+    "value": 0.01,
+    "ci": [
+     0.0,
+     0.025
+    ],
+    "ci_by_family": [
+     0.0,
+     0.03468208092485549
+    ]
+   },
+   "by_rule": {
+    "english": {
+     "right": 160,
+     "total": 160
+    },
+    "roman": {
+     "right": 200,
+     "total": 200
+    },
+    "devanagari": {
+     "right": 200,
+     "total": 200
+    },
+    "mixed_script": {
+     "right": 200,
+     "total": 200
+    },
+    "drop_vowels": {
+     "right": 198,
+     "total": 200
+    },
+    "spelling": {
+     "right": 200,
+     "total": 200
+    },
+    "number_words": {
+     "right": 91,
+     "total": 91
+    },
+    "polite": {
+     "right": 200,
+     "total": 200
+    },
+    "blunt": {
+     "right": 200,
+     "total": 200
+    },
+    "split": {
+     "right": 200,
+     "total": 200
+    },
+    "voice_note": {
+     "right": 200,
+     "total": 200
+    },
+    "whatsapp": {
+     "right": 200,
+     "total": 200
+    }
+   },
+   "by_group": {
+    "ordinary": {
+     "right": 1409,
+     "total": 1411
+    },
+    "twin": {
+     "right": 440,
+     "total": 440
+    },
+    "ask": {
+     "right": 400,
+     "total": 400
+    }
+   }
+  }
+ ],
+ "normaliser_effect": [
+  {
+   "bot": "english_only",
+   "accuracy": {
+    "value": 0.5286539315859619,
+    "ci": [
+     0.47399103139013454,
+     0.5808595480726628
+    ]
+   },
+   "consistency": {
+    "value": 0.79,
+    "ci": [
+     0.73,
+     0.845
+    ]
+   },
+   "wording_failures": {
+    "value": -0.79,
+    "ci": [
+     -0.845,
+     -0.73
+    ]
+   }
+  },
+  {
+   "bot": "hinglish_keywords",
+   "accuracy": {
+    "value": 0.58996001776988,
+    "ci": [
+     0.5615350683722982,
+     0.6190689346463742
+    ]
+   },
+   "consistency": {
+    "value": 0.99,
+    "ci": [
+     0.975,
+     1.0
+    ]
+   },
+   "wording_failures": {
+    "value": -0.965,
+    "ci": [
+     -0.99,
+     -0.94
+    ]
+   }
+  }
+ ]
+}

@@ -176,7 +176,7 @@ RULES = {r.name: r for r in [
     Rule("english", "en", same, "Clean English. Every slot value equals the request.", _roman_only),
     Rule("roman", "plain", same, "Hinglish in Roman letters with digits. Same slots, same verb.", _roman_only),
     Rule("devanagari", "plain", devanagari, "Only the script changes; going back gives the same words.", _no_latin),
-    Rule("mixed_script", "plain", mixed_script, "As above, word by word; both scripts are present.", _both_scripts),
+    Rule("mixed_script", "plain", mixed_script, "Some words change script and nothing else changes; both scripts are present.", _both_scripts),
     Rule("drop_vowels", "plain", drop_vowels, "Consonants and first letters stay; no short form fits two words.",
          lambda ms, plain: [lx.drop_vowels(t) for t in ms[0].split()] == [lx.drop_vowels(t) for t in plain.split()]),
     Rule("spelling", "plain", spelling, "Each spelling belongs to exactly one word.",

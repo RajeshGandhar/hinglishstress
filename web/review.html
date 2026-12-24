@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rewrite review</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#191919;--soft:#5c5c5c;--line:#dcdcdc;--card:#f5f5f4;--accent:#1b64be}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--ink:#efefef;--soft:#a8a8a8;--line:#3a3a3a;--card:#242424;--accent:#84b9f3}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,"Nirmala UI","Noto Sans Devanagari",sans-serif}
+main{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+header{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+h1{font-size:20px;margin:0}
+.soft{color:var(--soft);font-size:15px}
+progress{width:100%;height:8px;margin:12px 0 24px;accent-color:var(--accent)}
+.msgs p{background:var(--card);border-radius:4px 14px 14px;padding:10px 14px;margin:0 0 6px;width:fit-content;max-width:100%;font-size:20px;overflow-wrap:anywhere}
+dl{margin:20px 0;border-top:1px solid var(--line)}
+dl div{padding:10px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--soft);font-size:14px}dd{margin:0;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer}
+button.main{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+kbd{font:600 14px ui-monospace,monospace;opacity:.8;margin-left:6px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Does the rewrite mean the same thing?</h1><span class="soft" id="count" aria-live="polite"></span></header>
+<progress id="bar" max="1" value="0" aria-label="Progress"></progress>
+<section id="card">
+  <div class="msgs" id="to"></div>
+  <dl>
+    <div><dt>Written plainly</dt><dd id="from"></dd></div>
+    <div><dt>Correct outcome (today is Wed 15 Jul 2026)</dt><dd id="meaning"></dd></div>
+    <div><dt>Rule</dt><dd id="rule"></dd></div>
+  </dl>
+  <div class="row">
+    <button class="main" id="a">Approve<kbd>A</kbd></button>
+    <button id="r">Reject<kbd>R</kbd></button>
+    <button id="u">Undo<kbd>U</kbd></button>
+  </div>
+  <p class="soft">Approve if the meaning is the same and a real person could type it. Answers are kept in this browser until you save.</p>
+</section>
+<section id="done" hidden>
+  <p id="summary"></p>
+  <p>Save the file, then run <code>python review.py import human_review.json</code> with the path to it.</p>
+  <button id="u2">Undo last<kbd>U</kbd></button>
+</section>
+<p><button id="s">Save file<kbd>S</kbd></button></p>
+</main>
+<script>
+const DATA = /*DATA*/null;
+const KEY = "hinglishstress-review-" + DATA.sha.slice(0, 12), $ = id => document.getElementById(id);
+let answers = {};
+try { answers = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const next = () => DATA.items.findIndex(i => !(i.id in answers));
+function keep() { try { localStorage.setItem(KEY, JSON.stringify(answers)); } catch (e) {} }
+function show() {
+  const n = Object.keys(answers).length, i = next(), item = DATA.items[i];
+  $("count").textContent = n + " of " + DATA.items.length;
+  $("bar").value = n / DATA.items.length;
+  $("card").hidden = !item; $("done").hidden = !!item;
+  if (!item) {
+    const ok = Object.values(answers).filter(v => v === "approve").length;
+    $("summary").textContent = "All done: " + ok + " approved, " + (n - ok) + " rejected.";
+    return;
+  }
+  $("to").replaceChildren(...item.to.map(t => { const p = document.createElement("p"); p.textContent = t; return p; }));
+  $("from").textContent = item.from; $("meaning").textContent = item.meaning;
+  $("rule").textContent = item.rule.replaceAll("_", " ") + ". " + item.keeps;
+}
+function answer(v) { const i = next(); if (i < 0) return; answers[DATA.items[i].id] = v; keep(); show(); }
+function undo() { const ids = Object.keys(answers); if (ids.length) { delete answers[ids.at(-1)]; keep(); show(); } }
+function save() {
+  const body = JSON.stringify({ sample_sha256: DATA.sha, decisions: answers }, null, 1);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([body], { type: "application/json" }));
+  a.download = "human_review.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+$("a").onclick = () => answer("approve"); $("r").onclick = () => answer("reject");
+$("u").onclick = $("u2").onclick = undo; $("s").onclick = save;
+addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  const f = { a: () => answer("approve"), r: () => answer("reject"), u: undo, s: save }[e.key.toLowerCase()];
+  if (f) { e.preventDefault(); f(); }
+});
+show();
+</script>
+</body>
+</html>

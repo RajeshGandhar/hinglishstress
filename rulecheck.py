@@ -1,6 +1,7 @@
 """Acceptance check 1: every rule on 1,000 generated cases, plus sabotaged rewrites the checker must catch."""
 from __future__ import annotations
 
+import os
 import random
 from concurrent.futures import ProcessPoolExecutor
 
@@ -49,7 +50,7 @@ def sabotage(cases: int = 300) -> list[dict]:
 
 
 def run() -> dict:
-    with ProcessPoolExecutor(max_workers=6) as pool:
+    with ProcessPoolExecutor(max_workers=min(6, os.cpu_count() or 1)) as pool:
         sab = pool.submit(sabotage)
         rules = list(pool.map(one_rule, RULES))
         return {"rules": rules, "sabotage": sab.result()}

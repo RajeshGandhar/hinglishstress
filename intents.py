@@ -125,13 +125,19 @@ class Request:
         return w.fingerprint()
 
 
+# Spoken quarter forms are common in speech and rare in a uniform draw, so half the amounts come from this list.
+SPOKEN = [150, 250, 1250, 1500, 1750, 2250, 2500, 2750, 3500, 4500]
+
+
 def _time(rng):
+    if rng.random() < 0.15:
+        return rng.choice(["13:30", "14:30"])  # dedh baje, dhai baje
     return f"{rng.randint(9, 20):02d}:{rng.choice(['00', '15', '30', '45'])}"
 
 
 def _slot(rng, kind, world):
     return {"who": lambda: rng.choice(CATALOG[world]), "date": lambda: day(rng.randint(1, 20)),
-            "time": lambda: _time(rng), "amount": lambda: rng.choice(range(100, 12001, 50)),
+            "time": lambda: _time(rng), "amount": lambda: rng.choice(SPOKEN if rng.random() < 0.5 else range(100, 12001, 50)),
             "count": lambda: rng.randint(1, 12)}[kind]()
 
 

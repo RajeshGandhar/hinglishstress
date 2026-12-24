@@ -1,0 +1,70 @@
+{
+ "sha256": "3a9b4d64ded99adaf47baa4585eb3d51d89e98a01d7ccfb68d9717cd28972af5",
+ "date_and_amount": {
+  "right": 533,
+  "total": 540
+ },
+ "date": {
+  "right": 279,
+  "total": 279
+ },
+ "amount": {
+  "right": 254,
+  "total": 261
+ },
+ "time": {
+  "right": 60,
+  "total": 60
+ },
+ "misses": [
+  {
+   "kind": "amount",
+   "ctx": null,
+   "phrase": "dedh hjar",
+   "gold": 1500,
+   "got": null
+  },
+  {
+   "kind": "amount",
+   "ctx": null,
+   "phrase": "dhai hzar",
+   "gold": 2500,
+   "got": null
+  },
+  {
+   "kind": "amount",
+   "ctx": null,
+   "phrase": "saadhe saat hzar",
+   "gold": 7500,
+   "got": null
+  },
+  {
+   "kind": "amount",
+   "ctx": null,
+   "phrase": "10 hzar",
+   "gold": 10000,
+   "got": 10
+  },
+  {
+   "kind": "amount",
+   "ctx": null,
+   "phrase": "paanch-sau",
+   "gold": 500,
+   "got": 5
+  },
+  {
+   "kind": "amount",
+   "ctx": null,
+   "phrase": "do-dhai sau wala nahi, dhai sau",
+   "gold": 250,
+   "got": 2
+  },
+  {
+   "kind": "amount",
+   "ctx": null,
+   "phrase": "teen hzar",
+   "gold": 3000,
+   "got": 3
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "rules": [
+  {
+   "rule": "english",
+   "keeps": "Clean English. Every slot value equals the request.",
+   "cases": 1000,
+   "passed": 1000,
+   "distinct_texts": 479,
+   "differs_from_roman": 1000,
+   "first_failure": null
+  },
+  {
+   "rule": "roman",
+   "keeps": "Hinglish in Roman letters with digits. Same slots, same verb.",
+   "cases": 1000,
+   "passed": 1000,
+   "distinct_texts": 486,
+   "differs_from_roman": 0,
+   "first_failure": null
+  },
+  {
+   "rule": "devanagari",
+   "keeps": "Only the script changes; going back gives the same words.",
+   "cases": 1000,
+   "passed": 1000,
+   "distinct_texts": 483,
+   "differs_from_roman": 1000,
+   "first_failure": null
+  },
+  {
+   "rule": "mixed_script",
+   "keeps": "Some words change script and nothing else changes; both scripts are present.",
+   "cases": 1000,
+   "passed": 1000,
+   "distinct_texts": 974,
+   "differs_from_roman": 1000,
+   "first_failure": null
+  },
+  {
+   "rule": "drop_vowels",
+   "keeps": "Consonants and first letters stay; no short form fits two words.",
+   "cases": 1000,
+   "passed": 1000,
+   "distinct_texts": 881,
+   "differs_from_roman": 1000,
+   "first_failure": null
+  },
+  {
+   "rule": "spelling",
+   "keeps": "Each spelling belongs to exactly one word.",
+   "cases": 1000,
+   "passed": 1000,
+   "distinct_texts": 944,
+   "differs_from_roman": 1000,
+   "first_failure": null
+  },
+  {
+   "rule": "number_words",
+   "keeps": "Dates, times and amounts in words read back to the same value.",
+   "cases": 1000,
+   "passed": 1000,
+   "distinct_texts": 486,
+   "differs_from_roman": 400,
+   "first_failure": null
+  },
+  {
+   "rule": "polite",
+   "keeps": "Only courtesy words are added; the request verb is the same.",
+   "cases": 1000,
+   "passed": 1000,
+   "distinct_texts": 561,
+   "differs_from_roman": 1000,
+   "first_failure": null
+  },
+  {
+   "rule": "blunt",
+   "keeps": "Shorter verb form of the same verb; nothing is negated or removed.",
+   "cases": 1000,
+   "passed": 1000,
+   "distinct_texts": 487,
+   "differs_from_roman": 1000,
+   "first_failure": null
+  },
+  {
+   "rule": "split",
+   "keeps": "The messages joined together are the original; no slot is cut.",
+   "cases": 1000,
+   "passed": 1000,
+   "distinct_texts": 895,
+   "differs_from_roman": 1000,
+   "first_failure": null
+  },
+  {
+   "rule": "voice_note",
+   "keeps": "Only fillers are added, never inside a slot; no digits or punctuation.",
+   "cases": 1000,
+   "passed": 1000,
+   "distinct_texts": 950,
+   "differs_from_roman": 1000,
+   "first_failure": null
+  },
+  {
+   "rule": "whatsapp",
+   "keeps": "All of spelling, drop_vowels, number_words and split hold together.",
+   "cases": 1000,
+   "passed": 1000,
+   "distinct_texts": 996,
+   "differs_from_roman": 1000,
+   "first_failure": null
+  }
+ ],
+ "sabotage": [
+  {
+   "sabotage": "kal becomes parso",
+   "cases": 300,
+   "caught": 300
+  },
+  {
+   "sabotage": "parso becomes kal",
+   "cases": 300,
+   "caught": 300
+  },
+  {
+   "sabotage": "dedh becomes dhai",
+   "cases": 300,
+   "caught": 300
+  },
+  {
+   "sabotage": "sava becomes paune",
+   "cases": 300,
+   "caught": 300
+  },
+  {
+   "sabotage": "saadhe is lost",
+   "cases": 300,
+   "caught": 300
+  },
+  {
+   "sabotage": "a digit changes",
+   "cases": 300,
+   "caught": 300
+  },
+  {
+   "sabotage": "cancel becomes book",
+   "cases": 300,
+   "caught": 300
+  },
+  {
+   "sabotage": "a negation appears",
+   "cases": 300,
+   "caught": 300
+  },
+  {
+   "sabotage": "past becomes future",
+   "cases": 300,
+   "caught": 300
+  },
+  {
+   "sabotage": "the last word is lost",
+   "cases": 300,
+   "caught": 300
+  }
+ ]
+}

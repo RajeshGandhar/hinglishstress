@@ -1,0 +1,6 @@
+{
+ "status": "not run",
+ "reason": "ANTHROPIC_API_KEY is not set",
+ "planned_first": "claude-haiku-5-5",
+ "bots": []
+}

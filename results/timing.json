@@ -1,0 +1,8 @@
+{
+ "what": "Seconds per part, all parts running at the same time on one 12-thread Windows laptop",
+ "bots": 9.2,
+ "browser": 21.6,
+ "heldout": 1.0,
+ "rules": 7.6,
+ "tests": 10.9
+}

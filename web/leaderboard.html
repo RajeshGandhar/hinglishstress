@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HinglishStress leaderboard</title>
+<style>
+:root{color-scheme:light dark;--surface:#fff;--ink:#191919;--soft:#5c5c5c;--grid:#e4e4e4;--link:#c4c4c4;--before:#f47230;--after:#257de0}
+@media (prefers-color-scheme:dark){:root{--surface:#191919;--ink:#efefef;--soft:#a8a8a8;--grid:#383838;--link:#555;--before:#e76624;--after:#338ced}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:26px;line-height:1.25;margin:0 0 8px}h2{font-size:19px;margin:40px 0 8px}
+p{max-width:68ch;margin:0 0 12px}
+.scroll{overflow-x:auto;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px 10px 0;text-align:right;border-bottom:1px solid var(--grid);vertical-align:top;font-weight:400}
+th:first-child{text-align:left}thead th{color:var(--soft);font-size:14px;vertical-align:bottom}
+tbody th{font-weight:600}small{display:block;color:var(--soft);font-weight:400;font-size:13px}
+svg{width:100%;height:auto;min-width:560px}
+</style>
+</head>
+<body>
+<main>
+<h1>Does the bot do the same thing when people type like people?</h1>
+<p>{{REQUESTS}} requests across five small businesses, written {{VERSIONS}} ways. A request counts as consistent only if every version ends in the same correct business state.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Bot</th><th scope="col">Consistent requests</th><th scope="col">Correct versions</th><th scope="col">Requests lost to wording</th></tr></thead>
+<tbody>{{ROWS}}{{MODELS}}</tbody>
+</table></div>
+<p><small>Small print under each share is its 95% interval, from resampling whole requests. "Lost to wording" means right in at least one version and wrong in another.</small></p>
+<p>These are scripted bots, not language models. The answer key reads the correct answers and only shows that the test can be passed. The rewrites are {{REVIEW}}.</p>
+<h2>Where the wording hurts</h2>
+<div class="scroll">{{CHART}}</div>
+<h2>Every writing style</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Style</th>{{HEADS}}</tr></thead><tbody>{{DETAIL}}</tbody></table></div>
+</main>
+</body>
+</html>

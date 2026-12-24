@@ -51,6 +51,8 @@ def amount_words(n: int) -> str | None:
         if n * 4 % unit:
             continue
         k, q = divmod(n * 4 // unit, 4)  # k whole units and q quarters
+        if unit == 100 and k > 19:       # "barah sau" is normal, "teis sau" is not
+            continue
         if q == 0 and k in NUM:
             return f"{NUM[k]} {word}"
         if q == 2:

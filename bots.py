@@ -177,7 +177,7 @@ class WithNormaliser:
         from normalizer import normalize
         self.bot, self._norm = bot, normalize
         self.name = bot.name + "+normaliser"
-        self.note = f"{bot.name} with the normaliser in front."
+        self.note = "Same bot, unchanged, with the normaliser in front."
 
     def act(self, messages, world, request_id=None):
         names = [n for ns in CATALOG.values() for n in ns]
