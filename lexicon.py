@@ -81,12 +81,17 @@ from worlds import CATALOG  # noqa: E402
 NAME_WORDS = {w for names in CATALOG.values() for n in names for w in n.lower().split()}
 _all = set(TO_DEVA) | set(UNSPELL) | NAME_WORDS
 _shorts: dict[str, list[str]] = {}
+def _fold(word: str) -> str:
+    """Doubled letters count once: people cannot tell chbs (24) from chhbbs (26)."""
+    return "".join(c for i, c in enumerate(word) if i == 0 or c != word[i - 1])
+
+
 for _w in TO_DEVA:
-    _shorts.setdefault(drop_vowels(_w), []).append(_w)
+    _shorts.setdefault(_fold(drop_vowels(_w)), []).append(_w)
 # Short forms that are themselves common words with another meaning: kiya (did) -> kya (what), hua -> ha (yes).
 REAL_WORDS = {"kya", "ha", "bhi", "na", "ho", "is", "us", "th", "ds", "st", "nu", "su"}
 # Safe only if no other word shortens to the same letters and the short form is not itself a word.
-SHORT = {ws[0]: s for s, ws in _shorts.items()
+SHORT = {ws[0]: s for ws in _shorts.values() for s in [drop_vowels(ws[0])]
          if len(ws) == 1 and len(s) >= 2 and s != ws[0] and ws[0] not in NAME_WORDS and ws[0] != "hai"
          and s not in REAL_WORDS
          and (s not in _all or UNSPELL.get(s) == ws[0])}
