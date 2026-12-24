@@ -9,6 +9,7 @@ check its records and ask when both fit. The word lists here are its own: nothin
 from __future__ import annotations
 
 import datetime as dt
+import difflib
 import re
 import unicodedata
 from dataclasses import dataclass, field
@@ -110,6 +111,8 @@ def _skeleton(w: str, fold: bool = False) -> str:
     return w[0] + re.sub(r"[aeiou]", "", w[1:])
 
 
+PAST = {"tha", "thi", "hua", "hui", "kiya", "beete"}
+FUTURE = {"hone", "aane", "aayega"}
 _VOCAB = {**{w: CANON[w] for w in CANON}, **{w: w for w in NUM}, **{w: w for w in WEEKDAY}, **{w: w for w in MONTH}}
 _BY_SKELETON: dict[str, set] = {}
 for _w, _c in _VOCAB.items():
@@ -130,8 +133,15 @@ def _guess(w: str) -> str:
     if len({t for t, _ in fits}) != 1:
         return w
     squeezed = not re.search(r"[aeiou]", w[1:-1])       # vowels were dropped: kl, bje, hzr
-    if squeezed or len(w) >= 5:
-        return min(c for _, c in fits)
+    canon = min(c for _, c in fits)
+    if squeezed:
+        return canon
+    # With its vowels still there it must look like a known spelling, and must not decide the tense:
+    # "batao" (tell me) shares its consonants with "beete" (past).
+    if len(w) >= 5 and canon not in PAST | FUTURE:
+        forms = [f for f, c in _VOCAB.items() if c == canon]
+        if max(difflib.SequenceMatcher(None, w, f).ratio() for f in forms) >= 0.75:
+            return canon
     return w
 
 
@@ -188,8 +198,6 @@ class Result:
 
 UNITS = {"sau": 100, "hazaar": 1000, "k": 1000, "lakh": 100000, "l": 100000, "crore": 10_000_000}
 VERBS = {"kar", "bhej", "laga", "rakh", "de", "bata", "hata", "karwa", "dila", "bana"}
-PAST = {"tha", "thi", "hua", "hui", "kiya", "beete"}
-FUTURE = {"hone", "aane", "aayega"}
 DAYPART = {"subah", "dopahar", "shaam", "raat"}
 
 
@@ -302,18 +310,17 @@ class _Reader:
 
     # -- dates --
     def _near(self, month, d, year=None):
-        """The date in the stated direction (future if nothing is said)."""
-        try:
-            if year:
-                return dt.date(year + 2000 if year < 100 else year, month, d)
-            here = dt.date(self.today.year, month, d)
-        except ValueError:
-            return None
-        if self.direction == "p" and here > self.today:
-            return here.replace(year=here.year - 1)
-        if self.direction != "p" and here < self.today and self.direction == "f":
-            return here.replace(year=here.year + 1)
-        return here
+        """The date in the stated direction; if none is stated, the closest one (4 January, said in December)."""
+        years = [year + 2000 if year < 100 else year] if year else [self.today.year + k for k in (0, 1, -1)]
+        options = []
+        for y in years:
+            try:
+                options.append(dt.date(y, month, d))
+            except ValueError:
+                pass
+        if not year and self.direction:
+            options = [o for o in options if (o <= self.today if self.direction == "p" else o >= self.today)]
+        return min(options, key=lambda o: abs((o - self.today).days), default=None)
 
     def _month_day(self, d, shift=0):
         """The nearest d-th of a month in the stated direction, or in the next / previous month."""
