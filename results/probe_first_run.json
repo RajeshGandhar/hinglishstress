@@ -1,0 +1,236 @@
+{
+ "sha256": "b8e365f980ec9aad0ae083a36d1e7ec0a48a8c2206b6a023e2e0695dde7c3f35",
+ "groups": {
+  "A": {
+   "right": 17,
+   "total": 18
+  },
+  "B": {
+   "right": 6,
+   "total": 14
+  },
+  "C": {
+   "right": 1,
+   "total": 13
+  }
+ },
+ "all": {
+  "right": 24,
+  "total": 45
+ },
+ "misses": [
+  {
+   "group": "A",
+   "sentence": "bhai kal 4 bje wala slot h kya",
+   "cleaned": "bhai 2026-07-14 16:00 wala slot hai kiya",
+   "missing": [
+    "2026-07-16"
+   ],
+   "unwanted": [
+    "kiya"
+   ]
+  },
+  {
+   "group": "B",
+   "sentence": "kal slot hai kya",
+   "cleaned": "2026-07-14 slot hai kiya",
+   "missing": [
+    "2026-07-16"
+   ],
+   "unwanted": [
+    "kiya"
+   ]
+  },
+  {
+   "group": "B",
+   "sentence": "kal appointment mil sakta hai kya",
+   "cleaned": "2026-07-14 appointment mil sakta hai kiya",
+   "missing": [
+    "2026-07-16"
+   ],
+   "unwanted": [
+    "kiya"
+   ]
+  },
+  {
+   "group": "B",
+   "sentence": "kya kal 5 baje aa sakta hun",
+   "cleaned": "kiya 2026-07-14 17:00 aa sakta hun",
+   "missing": [
+    "2026-07-16"
+   ],
+   "unwanted": [
+    "kiya"
+   ]
+  },
+  {
+   "group": "B",
+   "sentence": "kal doctor available h kya",
+   "cleaned": "2026-07-14 doctor available hai kiya",
+   "missing": [
+    "2026-07-16"
+   ],
+   "unwanted": [
+    "kiya"
+   ]
+  },
+  {
+   "group": "B",
+   "sentence": "kya aap kal delivery kar doge",
+   "cleaned": "kiya aap 2026-07-14 delivery kar doge",
+   "missing": [
+    "2026-07-16"
+   ],
+   "unwanted": [
+    "kiya"
+   ]
+  },
+  {
+   "group": "B",
+   "sentence": "paanch sau log aayenge",
+   "cleaned": "500 rupees logon aayenge",
+   "missing": [],
+   "unwanted": [
+    "rupees"
+   ]
+  },
+  {
+   "group": "B",
+   "sentence": "do hazar paanch sau log",
+   "cleaned": "2500 rupees logon",
+   "missing": [],
+   "unwanted": [
+    "rupees"
+   ]
+  },
+  {
+   "group": "B",
+   "sentence": "kya haal hai",
+   "cleaned": "kiya haal hai",
+   "missing": [],
+   "unwanted": [
+    "kiya"
+   ]
+  },
+  {
+   "group": "C",
+   "sentence": "500 rupaye refund kardo",
+   "cleaned": "500 rupees refund crore",
+   "missing": [],
+   "unwanted": [
+    "crore"
+   ]
+  },
+  {
+   "group": "C",
+   "sentence": "mera order cancel kardo",
+   "cleaned": "mera order cancel crore",
+   "missing": [],
+   "unwanted": [
+    "crore"
+   ]
+  },
+  {
+   "group": "C",
+   "sentence": "2 kardo",
+   "cleaned": "20000000 rupees",
+   "missing": [
+    "2"
+   ],
+   "unwanted": [
+    "rupees"
+   ]
+  },
+  {
+   "group": "C",
+   "sentence": "booking 5 baje kardo",
+   "cleaned": "booking 17:00 crore",
+   "missing": [],
+   "unwanted": [
+    "crore"
+   ]
+  },
+  {
+   "group": "C",
+   "sentence": "teen sau ka refund krdo",
+   "cleaned": "300 rupees ka refund crore",
+   "missing": [],
+   "unwanted": [
+    "crore"
+   ]
+  },
+  {
+   "group": "C",
+   "sentence": "5 kardo ya 6",
+   "cleaned": "50000000 rupees ya 6",
+   "missing": [
+    "5"
+   ],
+   "unwanted": []
+  },
+  {
+   "group": "C",
+   "sentence": "khana kab aayega",
+   "cleaned": "kahan kab aayega",
+   "missing": [
+    "khana"
+   ],
+   "unwanted": [
+    "kahan"
+   ]
+  },
+  {
+   "group": "C",
+   "sentence": "mere bache ka admission karwana hai",
+   "cleaned": "mere batch ka admission karwana hai",
+   "missing": [
+    "bache"
+   ],
+   "unwanted": [
+    "batch"
+   ]
+  },
+  {
+   "group": "C",
+   "sentence": "order kahin nahi dikh raha",
+   "cleaned": "order kahan nahi dikh raha",
+   "missing": [
+    "kahin"
+   ],
+   "unwanted": [
+    "kahan"
+   ]
+  },
+  {
+   "group": "C",
+   "sentence": "ek plate aur le lo",
+   "cleaned": "1 plate aur liye liye",
+   "missing": [
+    "le lo"
+   ],
+   "unwanted": [
+    "liye"
+   ]
+  },
+  {
+   "group": "C",
+   "sentence": "kya kal 4 baje aa jau",
+   "cleaned": "kiya 2026-07-14 16:00 aa jau",
+   "missing": [
+    "2026-07-16"
+   ],
+   "unwanted": [
+    "kiya"
+   ]
+  },
+  {
+   "group": "C",
+   "sentence": "payment 1200 kardo please",
+   "cleaned": "payment 12000000000 rupees please",
+   "missing": [
+    "1200"
+   ],
+   "unwanted": []
+  }
+ ]
+}

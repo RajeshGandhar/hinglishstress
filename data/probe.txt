@@ -1,0 +1,49 @@
+# Sentences written by a second Claude session that reviewed this project on 2026-12-25. It knew the README but had not
+# read normalizer.py when it wrote group A. Groups B and C were written afterwards, to follow up what A showed.
+# The clock is the project's: Wednesday 2026-07-15. Columns are separated by tabs:
+#   group, sentence, texts the cleaned sentence must contain ("|" between them), texts it must not contain.
+A	bhai kal 4 bje wala slot h kya	2026-07-16|16:00	kiya
+A	parso shaam sade paanch baje appointment chahiye	2026-07-17|17:30	
+A	mujhe dhai hazaar ka refund chahiye	2500	
+A	teen sau pachas rupaye wapas karo	350	
+A	agle somvar ko subah 10 bje	2026-07-20|10:00	
+A	aaj raat 8 baje table book kar do 4 logo ke liye	2026-07-15|20:00|kar do	
+A	डॉ राव से परसों सवा पांच बजे मिलना है	2026-07-17|17:15	
+A	25 tarikh ko dopahar dedh baje	2026-07-25|13:30	
+A	pichle hafte ka order cancel kar do	pichle hafte|cancel kar do	
+A	kal subah savere 7:30 pe	2026-07-16|07:30	
+A	paune teen baje	14:45	
+A	barah sau pachattar	1275	
+A	1.5k ka bill	1500	
+A	do hazar paanch sau	2500	
+A	is shukrawar sham ko 6 bje	2026-07-17|18:00	
+A	narso dopahar 12 baje	2026-07-18|12:00	
+A	ek lakh bees hazaar	120000	
+A	saadhe teen sau	350	
+B	kal slot hai kya	2026-07-16	kiya
+B	kal appointment mil sakta hai kya	2026-07-16	kiya
+B	kya kal 5 baje aa sakta hun	2026-07-16|17:00	kiya
+B	kal 4 baje wala slot hai	2026-07-16|16:00	
+B	kal 4 bje wala slot h	2026-07-16|16:00	
+B	kal doctor available h kya	2026-07-16	kiya
+B	kya aap kal delivery kar doge	2026-07-16	kiya
+B	kal aana tha lekin nahi aa paya	2026-07-14	2026-07-16
+B	paanch sau log aayenge	500	rupees
+B	teen plate momos aur do chai	3 plate|2 chai	rupees
+B	do hazar paanch sau log	2500	rupees
+B	table for chaar log kal raat 9 bje	2026-07-16|21:00	
+B	order 2 din pehle kiya tha	2026-07-13	
+B	kya haal hai	haal hai	kiya
+C	500 rupaye refund kardo	500 rupees	crore
+C	mera order cancel kardo	cancel	crore
+C	2 kardo	2	crore|rupees
+C	booking 5 baje kardo	17:00	crore
+C	teen sau ka refund krdo	300	crore
+C	5 kardo ya 6	5	crore
+C	khana kab aayega	khana	kahan
+C	mere bache ka admission karwana hai	bache	batch
+C	order kahin nahi dikh raha	kahin	kahan
+C	ek plate aur le lo	le lo	liye
+C	aap kal aa jao	2026-07-16	
+C	kya kal 4 baje aa jau	2026-07-16|16:00	kiya
+C	payment 1200 kardo please	1200	crore
