@@ -48,6 +48,26 @@ to 90.4% for the consistency of "English only + normaliser".
 
 Open [docs/leaderboard.html](docs/leaderboard.html) for every writing style.
 
+## In plain words
+
+**What it does.** HinglishStress takes one customer request and writes it in many ways: Roman Hindi, Devanagari, mixed script, short spellings, split messages. It sends each one to a bot and checks whether the bot does the same correct thing every time. It also includes a small normaliser that cleans such text before a bot reads it.
+
+**Who it is for**
+
+- Teams that run WhatsApp, chat or voice bots for Indian customers.
+- Clinics, coaching institutes, restaurants, salons and shops that are choosing a bot and want it tested first.
+- Developers and researchers who work with Hinglish text.
+
+**Why it is useful.** A bot that works in clean English can book the wrong day when a customer writes "parso". This shows which writing styles break a bot, before a customer finds out.
+
+**How to use it**
+
+1. **Look:** download the repository and open `docs/leaderboard.html` to see the scores for every writing style.
+2. **Clean a message:** call `normalize(...)` as shown below. It fits in front of any bot.
+3. **Test your own bot:** add a small class to `bots.py` and run `python runner.py`.
+
+The method is under [How it works](#how-it-works).
+
 ## Quick start
 
 Needs Python 3.11 or newer. Nothing to install.
