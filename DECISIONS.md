@@ -39,3 +39,5 @@
 20. **The reviewer's last group of sentences is a test, not a to-do list.** Groups A to C were used for the fix, so
     only their first run counts. Group D was written afterwards; `verify.py` fails if its score moves from the first
     run, and a fix for its misses needs a new group.
+21. **INTERVIEW.md is not kept in this repository.** CLAUDE.md asks for it. It holds the owner's own notes for
+    explaining the project, and nothing the project needs, so it stays with the owner.

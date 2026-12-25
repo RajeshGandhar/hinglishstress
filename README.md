@@ -116,4 +116,4 @@ comparison of fresh results with the committed ones. A second Claude Code sessio
 2026-12-25: it ran `verify.py` from a clean clone on Linux, tested the normaliser with the sentences described above
 and fixed what they showed. A person has not yet reviewed the code or the Hindi.
 
-More: [REPORT.md](REPORT.md), [DECISIONS.md](DECISIONS.md), [INTERVIEW.md](INTERVIEW.md). Licence: [MIT](LICENSE).
+More: [REPORT.md](REPORT.md), [DECISIONS.md](DECISIONS.md). Licence: [MIT](LICENSE).
