@@ -200,7 +200,7 @@ def main() -> int:
         record = {"system": platform.system(), "release": platform.release(), "python": platform.python_version(),
                   "commit": git("rev-parse", "HEAD"), "uncommitted_changes": bool(git("status", "--porcelain")),
                   "passed": len(checks) - bad, "checks": len(checks),
-                  "table": [{"check": n, "measured": m, "pass": ok} for n, m, ok in checks if not n.startswith("6.")]}
+                  "table": [{"check": n, "measured": m, "pass": ok} for n, m, ok in checks]}
         Path(sys.argv[sys.argv.index("--record") + 1]).write_text(
             json.dumps(record, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     return 1 if bad else 0
