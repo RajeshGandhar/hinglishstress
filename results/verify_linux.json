@@ -1,0 +1,71 @@
+{
+ "system": "Linux",
+ "release": "6.18.44-fc-v5705",
+ "python": "3.13.18",
+ "commit": "f77a66477e3293964fd262a24820da589eb0071b",
+ "uncommitted_changes": false,
+ "passed": 12,
+ "checks": 12,
+ "table": [
+  {
+   "check": "1. Every rule keeps its invariant on 1,000 generated cases",
+   "measured": "12 rules, worst english 1000/1000",
+   "pass": true
+  },
+  {
+   "check": "2a. Perfect scripted bot (answer key) scores 100%",
+   "measured": "100.0%",
+   "pass": true
+  },
+  {
+   "check": "2b. English-only bot scores below 40%",
+   "measured": "28.1%",
+   "pass": true
+  },
+  {
+   "check": "3. At least 30 cases where asking is correct",
+   "measured": "40 (kal 20, parso 15, narso 5)",
+   "pass": true
+  },
+  {
+   "check": "4a. Normaliser: at least 95% on 500+ held-out dates and amounts",
+   "measured": "98.7% (533/540)",
+   "pass": true
+  },
+  {
+   "check": "4b. Held-out phrases predate the normaliser and are unchanged",
+   "measured": "committed in c449277, normaliser first in 4588c17, edits since: 0",
+   "pass": true
+  },
+  {
+   "check": "5. Review page works offline and saves its file",
+   "measured": "google-chrome, network blocked, 150/150 answered by key, file valid: True",
+   "pass": true
+  },
+  {
+   "check": "6. Full scripted run finishes in under 5 minutes",
+   "measured": "2.5 s",
+   "pass": true
+  },
+  {
+   "check": "Extra. Checkers catch rewrites that change the meaning",
+   "measured": "3000/3000",
+   "pass": true
+  },
+  {
+   "check": "Extra. Reviewer's sentences: the unseen group scores as on its first run",
+   "measured": "37/40; all groups 82/85",
+   "pass": true
+  },
+  {
+   "check": "Extra. Unit tests",
+   "measured": "all pass",
+   "pass": true
+  },
+  {
+   "check": "Extra. Committed results and pages are reproduced exactly",
+   "measured": "identical",
+   "pass": true
+  }
+ ]
+}

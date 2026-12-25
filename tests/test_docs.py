@@ -58,6 +58,12 @@ class Numbers(unittest.TestCase):
         for miss in d["misses"]:                      # each open miss is quoted in the README
             self.assertTrue(any(q in miss["sentence"] for q in quoted), miss["sentence"])
 
+    def test_second_machine(self):
+        run = load("verify_linux.json")
+        self.assertIn(f"on {run['system']} with Python {run['python'].rsplit('.', 1)[0]}: {run['passed']} of {run['checks']} checks passed",
+                      " ".join(self.report.split()))
+        self.assertFalse(run["uncommitted_changes"])
+
     def test_report(self):
         roman = next(r for r in load("rulecheck.json")["rules"] if r["rule"] == "roman")
         ask = self.bots["hinglish_keywords"]["by_group"]["ask"]
