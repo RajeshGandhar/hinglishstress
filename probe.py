@@ -2,7 +2,9 @@
 
     python probe.py [--save results/probe.json] [--show]
 
-A sentence is right when its cleaned text contains every text in the third column and none in the fourth, as whole words.
+A sentence is right when its cleaned text contains every text in the third column and none in the fourth, as whole
+words. Groups A, B and C were used to fix the normaliser, so only their first run (results/probe_first_run.json) says
+anything about new text. Group D was written after that fix; its first run is results/probe_d_first_run.json.
 """
 from __future__ import annotations
 
@@ -22,7 +24,7 @@ def _within(words: str, text: str) -> bool:
 
 
 def run(path: Path = HERE / "data" / "probe.txt") -> dict:
-    raw = path.read_bytes()
+    raw = path.read_bytes().replace(b"\r\n", b"\n")
     groups: dict[str, dict] = {}
     misses = []
     for line in raw.decode("utf-8").splitlines():
@@ -53,4 +55,4 @@ if __name__ == "__main__":
         for miss in result["misses"]:
             print(f"  {miss['sentence']!r} -> {miss['cleaned']!r}  missing {miss['missing']} unwanted {miss['unwanted']}")
     if args.save:
-        Path(args.save).write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        Path(args.save).write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")

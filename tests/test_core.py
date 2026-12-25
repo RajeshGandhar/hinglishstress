@@ -124,6 +124,38 @@ class Normaliser(unittest.TestCase):
     def test_names_are_left_alone(self):
         self.assertIn("hair spa", normalize("hair spa book kar do", protect=["hair spa"]).text)
 
+    def test_everyday_words_are_not_respelled(self):
+        # Each of these was read as a date or money word before the review of 2026-12-25.
+        self.assertEqual([day(-1), day(1)], normalize("bhai kal 4 bje wala slot h kya").spans[0].value)   # kya is not kiya
+        self.assertEqual("payment 1200 kardo please", normalize("payment 1200 kardo please").text)          # not crore
+        self.assertEqual("aadha kilo paneer", normalize("aadha kilo paneer").text)                          # not dhai
+        self.assertEqual("khana kab aayega", normalize("khana kab aayega").text)                            # not kahan
+        self.assertEqual("hair spa 17:00", normalize("hair spa 5 baje").text)                               # not september
+
+    def test_a_short_form_must_end_like_the_tense_word(self):
+        self.assertEqual([day(1)], normalize("hne wala kal").spans[0].value)                  # hne is hone
+        self.assertEqual([day(-1), day(1)], normalize("kal ky slot hai").spans[0].value)      # ky is left alone
+        self.assertEqual("bata do 2026-07-14 or 2026-07-16 ka slot", normalize("bta do kal ka slot").text)
+
+    def test_more_verbs_before_do(self):
+        for text in ("date badal do", "naam likh do", "paise wapas do"):
+            self.assertEqual(text, normalize(text).text)
+
+    def test_short_day_names_that_are_other_words(self):
+        self.assertEqual("2026-07-14 or 2026-07-16 19:00 aana hai", normalize("kal sat baje aana hai").text)
+        self.assertEqual(["2026-07-18"], normalize("sat ko").spans[0].value)
+        self.assertEqual("sun bhai 2026-07-14 or 2026-07-16 17:00 aa jana", normalize("sun bhai kal 5 baje aa jana").text)
+        self.assertEqual(["2026-07-19"], normalize("sun ko aana hai").spans[0].value)
+        self.assertEqual("mai 17:00 aaunga", normalize("mai 5 baje aaunga").text)
+        self.assertEqual(["2026-05-05"], normalize("5 mai").spans[0].value)
+
+    def test_people_are_not_rupees(self):
+        self.assertEqual("500 logon aayenge", normalize("paanch sau log aayenge").text)
+        self.assertEqual("300 rupees ka refund", normalize("teen sau ka refund").text)
+
+    def test_night_hours(self):
+        self.assertEqual(["21:00", "00:00", "02:00"], [normalize(f"raat {h} baje").spans[0].value for h in (9, 12, 2)])
+
     def test_year_rolls_over(self):
         self.assertEqual(["2027-01-04"], read_phrase("date", "4 january", today=dt.date(2026, 12, 17)))
 

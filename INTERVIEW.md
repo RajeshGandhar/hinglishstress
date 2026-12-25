@@ -22,7 +22,7 @@ code bilkul nahi badalta. Scripted Hinglish bot 0% se 99% consistent ho gaya.
 5. **Held-out ko haath nahi lagana.** 540 phrases normaliser se pehle commit kiye. 7 galat hain. Fix karna aasaan tha, par
    phir woh test nahi rehta. Isliye galti report mein likhi hai.
 
-## Das sawal jo pooche jayenge
+## Gyarah sawal jo pooche jayenge
 1. **Isme naya kya hai?** Same request ke paired versions, end state par score, aur kal/parso ke twin cases. Hinglish tool
    calling khud naya nahi hai, aur PRIOR-ART mein yeh saaf likha hai.
 2. **99% bahut accha nahi lag raha?** Haan, yeh best case hai. Vocabulary fixed hai aur rules aur normaliser ek hi author ke
@@ -34,13 +34,19 @@ code bilkul nahi badalta. Scripted Hinglish bot 0% se 99% consistent ho gaya.
    har baar same aata hai.
 6. **Bootstrap kaise kiya?** 200 requests mein se 200 replacement ke saath uthao, saare versions saath mein, score nikalo,
    2,000 baar. Beech ka 95% interval hai.
-7. **"kar do" aur "do log" mein farak kaise?** "do" se pehle kar, bhej, laga ya rakh ho to verb hai. Warna number 2.
-8. **Normaliser ki sabse khatarnak galti?** "batao" ko "beete" samajh liya tha, to kal chupke se yesterday ban gaya. Ab tense
-   wale words guess nahi hote.
+7. **"kar do" aur "do log" mein farak kaise?** "do" se pehle kar, bhej, badal, likh jaisa verb ho to verb hai. Warna
+   number 2. List chhoti hai, isliye "krwa do" abhi bhi "krwa 2" ban jata hai. Yeh README mein likha hai.
+8. **Normaliser ki sabse khatarnak galti?** Do baar ek hi tarah ki. Pehle "batao" ko "beete" samajh liya tha. Phir review
+   mein nikla ki "kya" ko "kiya" samajh raha tha, to README ka apna example "bhai kal 4 bje wala slot h kya" galat
+   aa raha tha: kal chupke se yesterday ban gaya. Ab lagbhag 400 aam words ko chheda nahi jata, aur tense wala word tabhi guess
+   hota hai jab aakhri letter mile.
 9. **Strong LLM ko normaliser chahiye?** Pata nahi, run nahi kiya. Ek 2026 paper kehta hai ki fine-tuned model ko fayda nahi
    hota. Yahi agla experiment hai.
 10. **Production mein kya badloge?** Real chats (permission ke saath), multi-turn, naya held-out set, aur native speaker
     ka review.
+11. **Review mein kya nikla?** Doosre Claude session ne apne 45 sentences likhe. Pehli baar mein 24 sahi the. Fix ke
+    baad 40 naye sentences likhe, unme 37 sahi. Woh 3 galtiyan fix nahi ki, kyunki phir woh test nahi rehta. Seekh
+    yeh hai: apna benchmark pass karna aur khuli Hinglish samajhna alag cheezein hain.
 
 ## Demo mein live badalne wali teen cheezein
 1. **"kal" ka state badlo.** `normalize("kal wala order kahan hai")` chalao, do dates aayengi. Phir "kal jo order kiya tha"

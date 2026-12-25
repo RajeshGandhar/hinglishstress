@@ -22,6 +22,12 @@ On text written by someone else ([Hinglish ToolBench](https://github.com/Rehan24
 the normaliser's first run found 63 of 63 amounts and 38 of 43 dates. After two bugs were fixed using that project's
 separate validation split, it found 42 of 43 dates.
 
+A second Claude session then reviewed the project and wrote its own sentences ([data/probe.txt](data/probe.txt)).
+Before it had read the normaliser, 17 of 18 came out right. The miss was the first sentence of this README: "kya" (what)
+was read as "kiya" (did), a past word, so "kal" became yesterday. Of 27 more sentences aimed at mistakes of that kind,
+7 were right. After the fix, 40 new sentences scored 37 on their first run. Those 40 are not used for fixes, and the
+3 misses are listed under Limits.
+
 ## All scripted bots
 
 200 requests, 2,251 versions. Intervals are 95% and resample whole requests, because versions of one request are not
@@ -49,6 +55,7 @@ Needs Python 3.11 or newer. Nothing to install.
 ```
 python runner.py        # every scripted bot on every version, about 10 seconds
 python verify.py        # every acceptance check, about half a minute; needs Chrome or Edge for the review page test
+python probe.py --show  # the reviewer's sentences, with every one the normaliser still gets wrong
 ```
 
 Clean one message:
@@ -88,6 +95,10 @@ Review the rewrites: open [review/index.html](review/index.html), press A or R f
   credit. The 40 paired requests expose such bots.
 - The held-out phrases (533 of 540 right, 98.7%) were committed before the normaliser, but by the same author.
 - Known bug: "teen hzar" is read as 3, not 3000. It was found by the held-out set, so it is reported, not patched.
+- Known bugs from the reviewer's last 40 sentences, also reported and not patched: "subh" is not read as "subah", so
+  "kl subh 8 bje" becomes 20:00; "krwa do" is read as "krwa 2"; and "dhai sau gram paneer" becomes 250 rupees.
+- The spelling repair knows only its own word lists. A short form of a word outside them can still be forced onto a
+  known word, and that can change a date or an amount.
 
 ## Related work
 
@@ -101,6 +112,8 @@ versions of one request scored by end state. Details are in [PRIOR-ART.md](PRIOR
 
 Built with Claude Code (Claude Opus 5.6). It was checked by `verify.py`: 1,000 generated cases per rule, 3,000 rewrites
 sabotaged on purpose (all caught), unit tests, a real browser pressing 150 keys on the review page, and an exact
-comparison of fresh results with the committed ones. A person has not yet reviewed the code or the Hindi.
+comparison of fresh results with the committed ones. A second Claude Code session (Claude Fable 5.2) reviewed it on
+2026-12-25: it ran `verify.py` from a clean clone on Linux, tested the normaliser with the sentences described above
+and fixed what they showed. A person has not yet reviewed the code or the Hindi.
 
 More: [REPORT.md](REPORT.md), [DECISIONS.md](DECISIONS.md), [INTERVIEW.md](INTERVIEW.md). Licence: [MIT](LICENSE).

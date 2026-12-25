@@ -54,6 +54,7 @@ _WORDS = {  # canonical word: other spellings
     "booking": "buking", "book": "", "cancel": "cancle cansel", "order": "oder ordar", "refund": "rifund",
     "deliver": "", "delivery": "delivry", "details": "detail ditels", "class": "clas", "demo": "", "notes": "",
     "batch": "bach", "admission": "admision", "fees": "", "shift": "", "table": "", "please": "plz pls",
+    "bata": "bta btaa", "batao": "btao", "batado": "btado",
 }
 _WEEK = ["somvaar somvar somwar monday mon mande", "mangalvaar mangalvar mangalwar mangal tuesday tue tues",
          "budhvaar budhvar budhwar budh wednesday wed", "guruvaar guruvar guruwar veervar veervaar brihaspativar "
@@ -72,6 +73,33 @@ for _w, _alts in _WORDS.items():
 
 # "saath" is both "with" and 60; the number reading needs a unit or currency after it (see _Reader.small).
 _KEEP_WORDS = {"saath"}
+
+# Everyday words that are not a misspelling of anything above. They pass through unchanged, so the spelling repair
+# never touches them. Without this list "kya" (what) was read as "kiya" (did), a past word that moved "kal" to
+# yesterday; "kardo" (do it) as "karod" (crore); "aadha" (half) as "adhai" (two and a half); "khana" (food) as "kahan".
+COMMON = set("""kya kyu kyun kyon kyunki kyonki kaise kaisa kaisi kitna kitni kitne kaun kaunsa kaunsi kidhar kahin
+kabhi kisi kisne kisko koi kuch kuchh sab sabhi dono main hum ham tum aap ap tu ye yeh yahi wahi unka unki unke
+iska iski iske inka inki inke apna apni apne hamara hamari hamare humara humari tumhara aapka aapki aapke mujhse humse
+aapse usse isse unse us un aur ya lekin magar pe bhi agar phir fir abhi ab tab jab yahan yahaan wahan wahaan idhar
+udhar andar bahar upar neeche paas door saamne peeche bina bahut bohot thoda thodi thode zyada jyada kam accha acha
+theek thik sahi galat naya nayi purana bada badi chhota chhoti
+hoon hun hu ho hoga hogi honge hona hota hoti hote hue huye raha rahi rahe gaya gayi gaye
+kare karen karu karun karunga karungi karenge karte karti karta kiye karke karni karne kardo krdo kardijiye kardena
+de dena deni dene dedo dijiye dijie diya diye dunga dungi denge
+le lo lena leni lene lelo lijiye liya lunga lungi lenge la lao laiye lana laya layi laye
+aa aao aaiye aana ana aani aaya aayi aaye aata aati aate aaunga aaungi aayenge aaja aajao
+ja jao jaiye jana jaana jane jaane jata jati jate jaunga jaungi jayenge jayega jayegi
+bataiye batana bataya dekh dekho dekhiye dekhna dekha dekhi dekhe dikha dikhao
+bol bolo boliye bolna bola boli suniye sunna suna mil milo milna mila mili mile milega milegi milenge milta milti
+chal chalo chaliye chalna chala chalega chalegi ruk ruko rukna rehna rahna bhejna bheja bheji bhejdo bhijwa bhijwao
+mangwa mangwao mangwana kha khao khaiye khana khaana khane khaya pi piyo peena bana banao banana banaya banwa
+pahunch pahuncha pahunchao pahunchana hata hatao hatana badlo badalna badla likh likho likhna likha padh padho padhna
+samajh samjha samjhao puch pucho puchna poochna chahta chahti chahte chahe sakta sakti sakte paya payi paye
+naam number phone pata ghar dukaan dukan kaam samay waqt saal paisa paise daam keemat kimat aadmi banda
+bacha bache bachi bachcha bachche beta beti bhaiya didi sahab dost yaar cheez saman samaan maal
+pani paani chai doodh roti chawal dal daal sabzi sabji mirch namak cheeni meetha teekha raita dahi baal dadhi dye spa
+dawai dawa bukhar dard jaldi der turant galti maaf shukriya han ha hn mat
+aadha aadhe aadhi adha adhe adhi poora poori pura puri""".split())
 
 _DEVA = """कल kal|परसों parso|परसो parso|नरसों narso|आज aaj|सवा sava|साढे saadhe|साडे saadhe|पौने paune|डेढ dedh|ढाई dhai
 सौ sau|हजार hazaar|लाख lakh|करोड crore|रुपये rupees|रुपए rupees|रूपये rupees|रुपया rupees|बजे baje|तारीख tareekh|दिन din
@@ -134,13 +162,15 @@ def _guess(w: str) -> str:
         return w
     squeezed = not re.search(r"[aeiou]", w[1:-1])       # vowels were dropped: kl, bje, hzr
     canon = min(c for _, c in fits)
+    forms = [f for f, c in _VOCAB.items() if c == canon]
     if squeezed:
-        return canon
-    # With its vowels still there it must look like a known spelling, and must not decide the tense:
-    # "batao" (tell me) shares its consonants with "beete" (past).
+        # A past or future word changes which day "kal" is, so its short form must keep the ending: "hne" is
+        # "hone", but "bt" and "ky" could be "baat" and "kya" and are left alone.
+        return canon if canon not in PAST | FUTURE or any(f[-1] == w[-1] for f in forms) else w
+    # With its vowels still there it must look like a known spelling, end like it, and must not decide the tense:
+    # "batao" (tell me) shares its consonants with "beete" (past), "banwa" (get made) with "banve" (92).
     if len(w) >= 5 and canon not in PAST | FUTURE:
-        forms = [f for f, c in _VOCAB.items() if c == canon]
-        if max(difflib.SequenceMatcher(None, w, f).ratio() for f in forms) >= 0.75:
+        if max((difflib.SequenceMatcher(None, w, f).ratio() for f in forms if f[-1] == w[-1]), default=0) >= 0.75:
             return canon
     return w
 
@@ -167,6 +197,8 @@ def tokenize(text: str, protect=()) -> list[str]:
             out.append(CANON[t])
         elif t in ENGLISH:
             out.append(ENGLISH[t])
+        elif t in COMMON:
+            out.append(t)
         elif t.isascii() and t.isalpha():
             out.append(_guess(t))
         else:
@@ -197,7 +229,11 @@ class Result:
 
 
 UNITS = {"sau": 100, "hazaar": 1000, "k": 1000, "lakh": 100000, "l": 100000, "crore": 10_000_000}
-VERBS = {"kar", "bhej", "laga", "rakh", "de", "bata", "hata", "karwa", "dila", "bana"}
+VERBS = {"kar", "bhej", "laga", "rakh", "de", "bata", "hata", "karwa", "dila", "bana", "badal", "dikha", "likh", "bol",
+         "la", "chhod", "nikal", "bhar", "khol", "samjha", "suna", "bula", "utha", "kaat", "jod", "badha", "ghata", "rok",
+         "chala", "pahuncha", "mangwa", "bhijwa", "lagwa", "banwa", "dilwa", "rakhwa", "hatwa", "wapas"}
+# After a number these say what is counted, so the number is not money and not a day of the month.
+COUNTED = {"logon", "din", "hafte", "mahine"}
 DAYPART = {"subah", "dopahar", "shaam", "raat"}
 
 
@@ -271,7 +307,9 @@ class _Reader:
         elif hour <= 12:
             if part == "subah":
                 hour %= 12
-            elif part in ("shaam", "raat"):
+            elif part == "raat":
+                hour = hour % 12 + (12 if hour % 12 >= 5 else 0)     # raat 9 is 21:00; raat 12 and raat 2 are after midnight
+            elif part == "shaam":
                 hour = hour % 12 + 12
             else:
                 hour = next((h for h in (hour, hour + 12) if OPEN_HOUR <= h < CLOSE_HOUR), hour)
@@ -335,6 +373,14 @@ class _Reader:
                 return got
         return None
 
+    def _day_context(self, i):
+        """Is the short word at i used as a day? True next to a day word, a number or a word such as "ko"."""
+        before, after = self.at(i - 1), self.at(i + 1)
+        link = {"ya", "aur", "or", "and", "/", "-", "&", ","}
+        return (before in {"agle", "pichle", "is", "wale", "wala", "on", "kal", *WEEKDAY} | link and i > 0
+                or after in {"", "ko", "ka", "ke", "ki", "tak", "se", "hi", "wala", "wale", "wali", *DAYPART, *WEEKDAY} | link - {","}
+                or bool(self.small(i + 1)) or bool(re.fullmatch(r"\d{1,2}[:.]\d\d", after)))
+
     def date(self, i):
         got = self._date(i)
         if not got:
@@ -390,6 +436,10 @@ class _Reader:
                 back = plus(-((t.weekday() - k - 1) % 7 + 1))
                 return [back if sign < 0 else plus((k - t.weekday() - 1) % 7 + 1)], j + 1
             return None
+        if w == "sat" and self.at(i + 1) in ("baje", "rupees", *UNITS, *COUNTED):
+            return None                                  # "sat baje" is seven o'clock, not Saturday
+        if w == "sun" and not self._day_context(i):
+            return None                                  # "sun bhai" is "listen", not Sunday
         if w in WEEKDAY:
             k = WEEKDAY[w]
             if self.direction == "p":
@@ -397,7 +447,8 @@ class _Reader:
             return [plus((k - t.weekday() - 1) % 7 + 1)], i + 1
         if w in MONTH:
             n = self.small(i + 1)
-            if n and n[0] <= 31 and n[0] % 1 == 0:
+            # "mai 5 baje aaunga" is "I will come at five", not the fifth of May.
+            if n and n[0] <= 31 and n[0] % 1 == 0 and self.at(n[1]) not in ("baje", "rupees", *UNITS, *COUNTED):
                 return [self._near(MONTH[w], int(n[0]))], n[1]
             return None
         # counted days: "teen din baad", "in 3 days", "hafte baad"
@@ -441,7 +492,9 @@ class _Reader:
             j, marked = j + 1, True
         if abs(value - round(value)) > 1e-6:
             return None
-        return Span("amount" if marked or unit else "number", int(round(value)), i, j)
+        # "teen sau ka refund" is money; "paanch sau logon" is five hundred people.
+        money = marked or (unit and self.at(j) not in COUNTED)
+        return Span("amount" if money else "number", int(round(value)), i, j)
 
     def spans(self):
         out, i = [], 0

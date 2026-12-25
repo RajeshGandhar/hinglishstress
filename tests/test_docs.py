@@ -1,5 +1,6 @@
 """The numbers in README.md and REPORT.md must match results/."""
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -39,6 +40,23 @@ class Numbers(unittest.TestCase):
         caught = load("rulecheck.json")["sabotage"]
         self.assertIn(f"{sum(c['cases'] for c in caught):,} rewrites sabotaged on purpose (all caught)", self.readme)
         self.assertEqual(sum(c["cases"] for c in caught), sum(c["caught"] for c in caught))
+
+    def test_reviewer_sentences(self):
+        first, d, now = load("probe_first_run.json"), load("probe_d_first_run.json"), load("probe.json")
+        g, rest = first["groups"], {k: sum(first["groups"][x][k] for x in "BC") for k in ("right", "total")}
+        for s in (f"{g['A']['right']} of {g['A']['total']} came out right", f"Of {rest['total']} more sentences",
+                  f"{rest['right']} were right", f"{d['group_d']['total']} new sentences scored {d['group_d']['right']}",
+                  f"{len(d['misses'])} misses"):
+            self.assertIn(s, self.readme)
+        for s in (f"wrote {g['A']['total']} sentences before reading the normaliser: {g['A']['right']} right",
+                  f"{rest['total']} follow-up sentences scored {rest['right']}",
+                  f"{d['group_d']['total']} new sentences written after it scored {d['group_d']['right']}",
+                  f"{now['all']['total']} sentences from one reviewer"):
+            self.assertIn(s, " ".join(self.report.split()))
+        self.assertEqual(d["group_d"], now["groups"]["D"])
+        quoted = [q for q in re.findall(r'"([^"]+)"', self.readme) if len(q) > 5]
+        for miss in d["misses"]:                      # each open miss is quoted in the README
+            self.assertTrue(any(q in miss["sentence"] for q in quoted), miss["sentence"])
 
     def test_report(self):
         roman = next(r for r in load("rulecheck.json")["rules"] if r["rule"] == "roman")

@@ -1,11 +1,13 @@
 """Runs every acceptance check in SPEC.md from an empty build folder. Exits 0 only if all pass.
 
-    python verify.py            check
-    python verify.py --save     also store the fresh numbers in results/ and rebuild docs/ and review/
+    python verify.py                    check
+    python verify.py --save             also store the fresh numbers in results/ and rebuild docs/ and review/
+    python verify.py --record FILE      also write this run's check table to FILE, with the machine it ran on
 """
 from __future__ import annotations
 
 import json
+import platform
 import shutil
 import subprocess
 import sys
@@ -21,6 +23,7 @@ PARTS = {  # independent of each other, so they run at the same time
     "bots": "import runner; runner.write_json(OUT / 'scripted.json', runner.run())",
     "browser": "import browser_check, runner; runner.write_json(OUT / 'browser.json', browser_check.run(OUT.parent / 'browser'))",
     "heldout": "import verify; verify.heldout_part(OUT)",
+    "probe": "import probe, runner; runner.write_json(OUT / 'probe.json', probe.run())",
 }
 
 
@@ -91,7 +94,7 @@ def ask_cases() -> dict:
 
 def differences() -> list[str]:
     bad = []
-    pairs = [(FRESH / n, HERE / "results" / n) for n in ("rulecheck.json", "scripted.json", "heldout.json")]
+    pairs = [(FRESH / n, HERE / "results" / n) for n in ("rulecheck.json", "scripted.json", "heldout.json", "probe.json")]
     pairs += [(BUILD / "docs" / n, HERE / "docs" / n) for n in ("chart.svg", "leaderboard.html")]
     pairs += [(BUILD / "browser" / "review" / "index.html", HERE / "review" / "index.html")]
     for new, old in pairs:
@@ -114,7 +117,7 @@ def main() -> int:
 
     import pages
     load = lambda n: json.loads((FRESH / n).read_text(encoding="utf-8")) if (FRESH / n).exists() else None
-    rules, bots, browser, held = map(load, ("rulecheck.json", "scripted.json", "browser.json", "heldout.json"))
+    rules, bots, browser, held, probed = map(load, ("rulecheck.json", "scripted.json", "browser.json", "heldout.json", "probe.json"))
     if save:
         for f in FRESH.glob("*.json"):
             shutil.copy(f, HERE / "results" / f.name)
@@ -170,6 +173,15 @@ def main() -> int:
         s = rules["sabotage"]
         add("Extra. Checkers catch rewrites that change the meaning", f"{sum(x['caught'] for x in s)}/{sum(x['cases'] for x in s)}",
             all(x["caught"] == x["cases"] for x in s))
+    if probed:
+        # Not a pass mark for the normaliser: these sentences came from a reviewer and three of them are still wrong.
+        first = json.loads((HERE / "results/probe_d_first_run.json").read_text(encoding="utf-8"))
+        d = probed["groups"]["D"]
+        add("Extra. Reviewer's sentences: the unseen group scores as on its first run",
+            f"{d['right']}/{d['total']}; all groups {probed['all']['right']}/{probed['all']['total']}",
+            d == first["group_d"] and probed["sha256"] == first["probe_sha256"])
+    else:
+        add("Extra. Reviewer's sentences", missing, False)
     add("Extra. Unit tests", "all pass" if "tests" not in broken else "failed", "tests" not in broken)
     diff = differences()
     add("Extra. Committed results and pages are reproduced exactly", "identical" if not diff else "differs: " + ", ".join(diff), not diff)
@@ -184,6 +196,13 @@ def main() -> int:
     print(f"Real model results: {models['status']}" + (f" ({models['reason']})" if "reason" in models else ""))
     bad = sum(not c[2] for c in checks)
     print(f"{len(checks) - bad} of {len(checks)} checks passed in {time.perf_counter() - started:.0f} s")
+    if "--record" in sys.argv:
+        record = {"system": platform.system(), "release": platform.release(), "python": platform.python_version(),
+                  "commit": git("rev-parse", "HEAD"), "uncommitted_changes": bool(git("status", "--porcelain")),
+                  "passed": len(checks) - bad, "checks": len(checks),
+                  "table": [{"check": n, "measured": m, "pass": ok} for n, m, ok in checks if not n.startswith("6.")]}
+        Path(sys.argv[sys.argv.index("--record") + 1]).write_text(
+            json.dumps(record, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     return 1 if bad else 0
 
 

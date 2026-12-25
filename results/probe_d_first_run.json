@@ -1,0 +1,37 @@
+{
+ "what": "First run of group D. It was written after the normaliser was changed using groups A, B and C, and is recorded as it came out. Never use group D to tune the normaliser.",
+ "probe_sha256": "969a7c6a850ec53d108b67f794a748dfeeb945cd80dc347f51454f637043f4f2",
+ "group_d": {
+  "right": 37,
+  "total": 40
+ },
+ "misses": [
+  {
+   "group": "D",
+   "sentence": "dhai sau gram paneer",
+   "cleaned": "250 rupees gram paneer",
+   "missing": [],
+   "unwanted": [
+    "rupees"
+   ]
+  },
+  {
+   "group": "D",
+   "sentence": "kl subh 8 bje aa jao",
+   "cleaned": "2026-07-14 or 2026-07-16 subh 20:00 aa jao",
+   "missing": [
+    "08:00"
+   ],
+   "unwanted": []
+  },
+  {
+   "group": "D",
+   "sentence": "pls refund krwa do 799 rs",
+   "cleaned": "please refund krwa 2 799 rupees",
+   "missing": [
+    "karwa do"
+   ],
+   "unwanted": []
+  }
+ ]
+}

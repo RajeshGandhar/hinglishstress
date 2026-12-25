@@ -33,6 +33,16 @@ Measured by `python verify.py`. Files are in `results/`.
 - **First outside test was worse than the held-out set suggested**: 38 of 43 dates against 279 of 279. It exposed two
   bugs. A date in January was put in the wrong year, and the spelling repair turned *batao* ("tell me") into *beete*
   ("past"), which silently moved *kal* to yesterday. After the fixes: 42 of 43.
+- **A reviewer's own sentences found the same kind of bug again.** A second Claude session wrote 18 sentences before
+  reading the normaliser: 17 right. The miss was this project's own example, "bhai kal 4 bje wala slot h kya": "kya"
+  (what) was repaired to "kiya" (did), a past word, and "kal" silently became yesterday. 27 follow-up sentences scored
+  7. They showed that the repair forced everyday words onto date and money words: "kardo" became crore, "aadha" (half)
+  became dhai (2.5), "khana" became kahan, "sat baje" became Saturday and "paanch sau log" became 500 rupees. The
+  benchmark never caught this because its sentences contain no "kya" and no everyday word outside its frames. Fixed with
+  a list of everyday words that are never respelled, a rule that a short form must end like the past or future word it
+  is read as, more verbs before "do", and night hours after midnight. No benchmark or held-out number moved.
+- **The fix is not complete.** 40 new sentences written after it scored 37. The three misses are in the README and
+  are left unpatched, so that group stays a fair test.
 - **Seven held-out amounts are still wrong.** Five are spellings *hzar* or *hjar*; three of those return nothing and two
   return a number a thousand times too small. The others are "paanch-sau" and a corrected phrase, "do-dhai sau wala
   nahi, dhai sau". They stay unfixed so the held-out set stays clean. A fix needs a new held-out set.
@@ -50,4 +60,6 @@ Measured by `python verify.py`. Files are in `results/`.
 
 ## How far to trust it
 The harness, the rule checks and the paired statistics are solid within the frames used. The 99% is an upper bound for
-friendly conditions: closed vocabulary, one author, scripted bot. Outside evidence is 106 short messages.
+friendly conditions: closed vocabulary, one author, scripted bot. Outside evidence is 106 short messages and 85
+sentences from one reviewer. On free text the normaliser still makes mistakes that change the meaning, so do not put
+it in front of a real bot without a test on real chats.

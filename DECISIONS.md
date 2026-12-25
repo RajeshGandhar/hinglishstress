@@ -31,3 +31,11 @@
     completely; a unit test noticed.
 17. **Work through each model request fully or drop it.** If the spending cap is reached, only requests finished in
     every version are scored, so the cap cannot lower or raise consistency.
+18. **Everyday words are listed, not guessed.** The spelling repair matched consonants against a closed word list, so
+    any other short word could be forced onto one of its words. About 400 common words now pass through untouched.
+    The rule side keeps its own, separate list; the two files still share nothing.
+19. **A short form of a past or future word must keep its ending.** "hne" is still read as "hone", but "ky" and "bt"
+    are left alone. A missed tense leaves both dates open and the bot asks; a wrong tense moves the date silently.
+20. **The reviewer's last group of sentences is a test, not a to-do list.** Groups A to C were used for the fix, so
+    only their first run counts. Group D was written afterwards; `verify.py` fails if its score moves from the first
+    run, and a fix for its misses needs a new group.

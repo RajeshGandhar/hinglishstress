@@ -1,5 +1,7 @@
 # Sentences written by a second Claude session that reviewed this project on 2026-12-25. It knew the README but had not
 # read normalizer.py when it wrote group A. Groups B and C were written afterwards, to follow up what A showed.
+# The normaliser was then changed using A, B and C. Group D was written after that change and is scored as it came
+# out: never use D to tune the normaliser.
 # The clock is the project's: Wednesday 2026-07-15. Columns are separated by tabs:
 #   group, sentence, texts the cleaned sentence must contain ("|" between them), texts it must not contain.
 A	bhai kal 4 bje wala slot h kya	2026-07-16|16:00	kiya
@@ -47,3 +49,43 @@ C	ek plate aur le lo	le lo	liye
 C	aap kal aa jao	2026-07-16	
 C	kya kal 4 baje aa jau	2026-07-16|16:00	kiya
 C	payment 1200 kardo please	1200	crore
+D	kya aap kal subah 10 baje aa sakte ho	2026-07-16|10:00	kiya
+D	mujhe parso ka appointment chahiye kya milega	2026-07-17	kiya
+D	bhaiya order kab tak aayega	kab tak aayega	rupees
+D	do plate momos bhej do	2 plate|bhej do	
+D	kal raat 9 baje 6 logon ki table	21:00|6 logon	
+D	paise wapas kar do 450 rupaye	450 rupees|kar do	
+D	sir meri class kal ki jagah parso kar do	2026-07-16|2026-07-17|kar do	
+D	aaj shaam 6 baje haircut ho jayega kya	2026-07-15|18:00	kiya
+D	mera refund abhi tak nahi aaya 2 hafte ho gaye	2 hafte	2026-07-29|2026-07-01
+D	kal dopahar 1 baje lunch ke liye 4 log	13:00|4 logon	
+D	fees 2500 hai ya 3000	2500|3000	
+D	dhai sau gram paneer	250	rupees
+D	teen din baad aaunga	2026-07-18	
+D	pichle somwar ko order kiya tha	2026-07-13	
+D	agle mangalwar subah 11 baje	2026-07-21|11:00	
+D	kal nahi aa paunga parso aaunga	2026-07-17	
+D	bhai jaldi bhej do bahut der ho gayi	bhej do|der ho gayi	2
+D	ek kilo aloo aur aadha kilo pyaz	1 kilo|aadha kilo	dhai
+D	doctor sahab kal milenge kya	2026-07-16	kiya
+D	5 baje se pehle aa jana	17:00	2026-07-10
+D	meri beti ka admission karwana hai 9th class mein	admission karwana hai|9 class	
+D	order number 4521 cancel karna hai	4521|cancel karna hai	rupees
+D	kal 4 se 5 ke beech aa jaunga	2026-07-16	
+D	subah 9 baje se shaam 6 baje tak khula hai kya	09:00|18:00	kiya
+D	20 tarikh ko final payment kar dunga 15000	2026-07-20|15000	
+D	humne 3 din pehle order diya tha	2026-07-12	
+D	aapka shop sunday ko khula rehta hai kya	2026-07-19	kiya
+D	meko ek haircut aur beard trim chahiye aaj hi	2026-07-15|haircut|beard trim	
+D	bill 1,250 ka bana hai	1250	
+D	kl subh 8 bje aa jao	2026-07-16|08:00	
+D	pls refund krwa do 799 rs	799 rupees|karwa do	
+D	ravivar ko dukaan band rehti hai kya	2026-07-19	kiya
+D	tin din se bukhar hai	3 din	2026-07-12|2026-07-18
+D	paanch hazaar advance de diya tha	5000 rupees	
+D	mujhe do din ki chutti chahiye	2 din	
+D	kya kal 11 baje wali class cancel hai	2026-07-16|11:00	kiya
+D	bete ka result kab aayega	bete ka result	
+D	kal bete ka birthday hai 10 log aayenge	2026-07-16|10 logon	
+D	ek hafte baad ka slot de do	2026-07-22|de do	
+D	sawa 6 baje	18:15	
