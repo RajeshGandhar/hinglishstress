@@ -54,9 +54,10 @@ Measured by `python verify.py`. Files are in `results/`.
 - **Real models: not run.** No API key was set. The code path is tested with a scripted client: a tool call, a question,
   a cut-off reply and the spending cap.
 - **Human review: awaiting.** The browser test's answers are a machine's and are never stored as a review.
-- **CI has not been run**, because nothing was pushed. The reviewing session ran `python verify.py` from a clean clone
-  on Linux with Python 3.13: 12 of 12 checks passed ([results/verify_linux.json](results/verify_linux.json)). That is
-  one machine, not the CI matrix.
+- **CI had not been run while this was being built**, because nothing was pushed. The reviewing session ran
+  `python verify.py` from a clean clone on Linux with Python 3.13: 12 of 12 checks passed
+  ([results/verify_linux.json](results/verify_linux.json)). CI first ran on GitHub on 25 December 2026, with Python 3.11
+  and 3.13, and passed. How its runs end now is on the repository's Actions page.
 - **The outside check was not repeated after the review's fix.** `external_check.py` needs a download that the
   reviewing machine could not make. The 42 of 43 dates were measured with the normaliser before that fix.
 - The outside check is not part of `verify.py`, because it needs a download. Repeat it with `external_check.py`.
